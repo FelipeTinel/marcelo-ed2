@@ -290,3 +290,10 @@ def test_network_web_routes_and_full_integration(tmp_path, countries):
     coverage_itinerary = browser.get("/cobertura?roteiro=PT,ES,FR,IT")
     assert coverage_itinerary.status_code == 200
     assert "125 ms" in coverage_itinerary.text
+
+    credits_page = browser.get("/creditos")
+    assert credits_page.status_code == 200
+    assert "Marcelo Líryo" in credits_page.text
+    assert "Estudante de SI da UNEB" in credits_page.text
+    assert "https://www.linkedin.com/in/marceloliryo/" in credits_page.text
+    assert "Janderson Blanki" in credits_page.text

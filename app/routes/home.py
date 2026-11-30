@@ -70,3 +70,8 @@ def coverage():
         itinerary_route=itinerary_route,
         metrics=metrics,
     )
+
+
+@home_bp.route("/creditos", methods=["GET"])
+def credits():
+    return render_template("creditos.html")

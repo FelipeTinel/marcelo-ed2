@@ -21,6 +21,7 @@
                 <a href="{{ url_for('admin.dashboard') }}" class="nav-link nav-admin" {% if request.endpoint == 'admin.dashboard' %}aria-current="page"{% endif %}>Painel Admin (Tabela Hash)</a>
                 <a href="{{ url_for('clients.dashboard') }}" class="nav-link" {% if request.endpoint == 'clients.dashboard' %}aria-current="page"{% endif %}>Clientes & eSIMs (Árvore B)</a>
                 <a href="{{ url_for('network.dashboard') }}" class="nav-link" {% if request.endpoint == 'network.dashboard' %}aria-current="page"{% endif %}>Rede & Rotas (Grafo)</a>
+                <a href="{{ url_for('home.credits') }}" class="nav-link" {% if request.endpoint == 'home.credits' %}aria-current="page"{% endif %}>Créditos</a>
             </nav>
         </div>
     </header>
