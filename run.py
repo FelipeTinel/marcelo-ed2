@@ -2,11 +2,14 @@ import click
 from flask import Flask
 from app.routes.clients import clients_bp
 from app.models.client_service import ClientModel
+from app.models.network_service import NetworkModel
 from app.models.packages import load_packages
 from app.repository.client_repository import ClientRepository
+from app.repository.network_repository import NetworkRepository
 from app.models.country import country_service
 from app.routes.home import home_bp
 from app.routes.admin import admin_bp
+from app.routes.network import network_bp
 
 
 def create_app(config=None) -> Flask:
@@ -24,6 +27,10 @@ def create_app(config=None) -> Flask:
         load_packages(app.config.get("PACKAGES_FILE")),
     )
     app.extensions["countries"] = app.config.get("COUNTRY_SERVICE", country_service)
+    app.extensions["network"] = NetworkModel(
+        NetworkRepository(app.config.get("NETWORK_FILE")),
+        countries=app.extensions["countries"],
+    )
 
     @app.cli.command("gerar-clientes")
     @click.option("--quantidade", default=1000, type=click.IntRange(1, 10000), show_default=True)
@@ -35,6 +42,7 @@ def create_app(config=None) -> Flask:
     app.register_blueprint(clients_bp)
     app.register_blueprint(home_bp)
     app.register_blueprint(admin_bp)
+    app.register_blueprint(network_bp)
     return app
 
 
