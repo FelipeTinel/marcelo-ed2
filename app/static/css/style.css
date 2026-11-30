@@ -1405,6 +1405,44 @@ body {
     gap: 20px;
 }
 
+.credits-hero {
+    background: linear-gradient(135deg, #0f172a 0%, #0369a1 45%, #22d3ee 82%, #ffffff 100%);
+    justify-content: center;
+    text-align: center;
+    padding: 30px 28px;
+    border: 1px solid #bae6fd;
+    box-shadow: 0 12px 28px -12px rgba(2, 132, 199, 0.45);
+}
+
+.credits-hero-copy {
+    max-width: 780px;
+    margin: 0 auto;
+    text-shadow: 0 1px 6px rgba(15, 23, 42, 0.45);
+}
+
+.credits-hero-copy p {
+    color: #f8fafc;
+}
+
+.tech-stack-pills {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 14px;
+}
+
+.tech-pill {
+    background: rgba(15, 23, 42, 0.72);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    color: #ffffff;
+    font-size: 0.78rem;
+    font-weight: 700;
+    padding: 4px 12px;
+    border-radius: 999px;
+    text-shadow: none;
+}
+
 .profile-card {
     display: flex;
     flex-direction: column;

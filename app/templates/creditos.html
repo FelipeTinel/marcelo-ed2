@@ -4,19 +4,21 @@
 
 {% block content %}
 <div class="credits-page">
-    <section class="hero-banner">
-        <div>
+    <section class="hero-banner credits-hero">
+        <div class="credits-hero-copy">
             <h1>Créditos &amp; Briefing do Trabalho</h1>
             <p>Projeto prático da disciplina <strong>Estruturas de Dados II (ED2)</strong> — Sistemas de Informação (UNEB) · Profra. Maria Inés Restovic.</p>
-        </div>
-        <div class="hero-stats">
-            <div class="stat-box">
-                <span class="stat-value">3</span>
-                <span class="stat-label">Estruturas</span>
-            </div>
-            <div class="stat-box">
-                <span class="stat-value">Flask</span>
-                <span class="stat-label">Python Web</span>
+            <div class="tech-stack-pills" aria-label="Tecnologias e bibliotecas utilizadas">
+                <span class="tech-pill">Python</span>
+                <span class="tech-pill">Flask</span>
+                <span class="tech-pill">Jinja2</span>
+                <span class="tech-pill">Werkzeug</span>
+                <span class="tech-pill">Click</span>
+                <span class="tech-pill">Pandas</span>
+                <span class="tech-pill">NumPy</span>
+                <span class="tech-pill">Pytest</span>
+                <span class="tech-pill">Leaflet.js</span>
+                <span class="tech-pill">HTML · CSS · JS/SVG</span>
             </div>
         </div>
     </section>
@@ -48,7 +50,7 @@
         <article class="card profile-card">
             <!-- Para usar foto real, salve em app/static/img/marcelo.jpg e troque o filename abaixo -->
             <img
-                src="{{ url_for('static', filename='img/avatar-marcelo.svg') }}"
+                src="{{ url_for('static', filename='img/marcelolivros.jpg') }}"
                 alt="Foto de Marcelo Líryo"
                 class="profile-avatar"
                 width="160"
