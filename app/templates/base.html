@@ -15,11 +15,13 @@
                 <img src="{{ url_for('static', filename='img/logo.png') }}" alt="GlobalSIM" class="brand-logo">
                 <strong>GlobalSIM</strong> <small>EDII</small>
             </a>
-            <nav class="nav-links">
-                <a href="{{ url_for('home.index') }}" class="nav-link">Início</a>
-                <a href="{{ url_for('home.coverage') }}" class="nav-link">Consulta & Cobertura</a>
-                <a href="{{ url_for('admin.dashboard') }}" class="nav-link nav-admin">Painel Admin (Tabela Hash)</a>
-                <a href="{{ url_for('clients.dashboard') }}" class="nav-link">Clientes & eSIMs (Árvore B)</a>
+            <nav class="nav-links" aria-label="Navegação principal">
+                <a href="{{ url_for('home.index') }}" class="nav-link" {% if request.endpoint == 'home.index' %}aria-current="page"{% endif %}>Início</a>
+                <a href="{{ url_for('home.coverage') }}" class="nav-link" {% if request.endpoint == 'home.coverage' %}aria-current="page"{% endif %}>Consulta & Cobertura</a>
+                <a href="{{ url_for('admin.dashboard') }}" class="nav-link nav-admin" {% if request.endpoint == 'admin.dashboard' %}aria-current="page"{% endif %}>Painel Admin (Tabela Hash)</a>
+                <a href="{{ url_for('clients.dashboard') }}" class="nav-link" {% if request.endpoint == 'clients.dashboard' %}aria-current="page"{% endif %}>Clientes & eSIMs (Árvore B)</a>
+                <a href="{{ url_for('network.dashboard') }}" class="nav-link" {% if request.endpoint == 'network.dashboard' %}aria-current="page"{% endif %}>Rede & Rotas (Grafo)</a>
+                <a href="{{ url_for('home.credits') }}" class="nav-link" {% if request.endpoint == 'home.credits' %}aria-current="page"{% endif %}>Créditos</a>
             </nav>
         </div>
     </header>

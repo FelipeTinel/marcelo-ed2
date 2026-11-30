@@ -25,7 +25,8 @@
     <h2>Consultar cliente e destino</h2>
     <form method="GET" action="{{ url_for('clients.dashboard') }}" class="stack-form">
         <label for="search-id">ID do cliente</label><input id="search-id" name="id" type="number" min="1" value="{{ query }}" class="input-field" required>
-        <label for="destination">Código do destino (opcional)</label><input id="destination" name="destino" value="{{ destination }}" placeholder="IT" maxlength="3" class="input-field">
+        <label for="origin">Código da origem (opcional para rota no Grafo)</label><input id="origin" name="origem" value="{{ origin_code }}" placeholder="BR" maxlength="3" class="input-field" autocorrect="off" autocapitalize="none" spellcheck="false">
+        <label for="destination">Código do destino (opcional)</label><input id="destination" name="destino" value="{{ destination }}" placeholder="IT" maxlength="3" class="input-field" autocorrect="off" autocapitalize="none" spellcheck="false">
         <button class="btn btn-primary" type="submit">Consultar</button>
     </form>
     {% if found %}
@@ -60,7 +61,19 @@
             {% endif %}
         </div>
         {% else %}<h3>Sem cobertura para {{ destination }}</h3>{% endif %}
-        <p class="text-muted">Comparações: Árvore B {{ integrated.tree_comparisons }} · Tabela Hash {{ integrated.hash_comparisons }}</p>
+        {% if integrated.route is defined %}
+            {% if integrated.route.found %}
+                <div class="route-summary">
+                    <p><strong>Melhor rota (Dijkstra):</strong> {{ integrated.route.route_label }}</p>
+                    <p><strong>Latência estimada:</strong> {{ integrated.route.total_latency }} ms · <strong>Saltos:</strong> {{ integrated.route.hops }}</p>
+                </div>
+            {% else %}
+                <p class="text-danger">Sem rota conectando {{ integrated.origin_code }} até {{ integrated.route.destination }} no Grafo.</p>
+            {% endif %}
+            <p class="text-muted">Comparações: Árvore B {{ integrated.tree_comparisons }} · Tabela Hash {{ integrated.hash_comparisons }} · Grafo {{ integrated.graph_comparisons }}</p>
+        {% else %}
+            <p class="text-muted">Comparações: Árvore B {{ integrated.tree_comparisons }} · Tabela Hash {{ integrated.hash_comparisons }}</p>
+        {% endif %}
     </div>
     {% endif %}
 </section>
@@ -80,6 +93,9 @@
             {% if recommendation.uncovered %}<p class="text-danger">Sem cobertura: {{ recommendation.uncovered | join(', ') }}. Corrija o roteiro antes de associar o pacote.</p>{% endif %}
             {% if recommendation.recommended_package %}
                 <div class="package-recommendation"><h3>{{ recommendation.recommended_package.name }}</h3><p>{{ recommendation.recommended_package.data }} · {{ recommendation.recommended_package.validity }}</p></div>
+                {% if itinerary_route and itinerary_route.valid and itinerary_route.complete %}
+                    <p><strong>Latência acumulada no Grafo (Dijkstra):</strong> {{ itinerary_route.route_label }} ({{ itinerary_route.total_latency }} ms)</p>
+                {% endif %}
                 {% if found and not recommendation.uncovered %}
                 <form method="POST" action="{{ url_for('clients.assign_recommendation') }}">
                     <input type="hidden" name="id" value="{{ found.id }}"><input type="hidden" name="roteiro" value="{{ itinerary }}">

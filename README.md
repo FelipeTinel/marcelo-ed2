@@ -103,15 +103,47 @@ Fonte: enunciado do trabalho prático 2026.2, seção da Etapa 2 (páginas 4 a 6
 
 ---
 
+## Etapa 3: Grafos e Integração Final
+
+**Entrega: 01/12/2026.**
+
+### Objetivo
+Representar a rede internacional da GlobalSIM utilizando um **Grafo ponderado não direcionado** e integrar as três estruturas (Árvore B, Tabela Hash e Grafo) em uma consulta completa de serviço e roteamento de menor latência.
+
+### Estrutura Implementada (`Graph`)
+- **`app/models/graph.py`**: Grafo ponderado não direcionado representado por **lista de adjacência**, sem bibliotecas externas de grafos. Cada vértice representa um país atendido (código ISO) e cada aresta bidirecional armazena a latência simulada em milissegundos (`ms`).
+- **Algoritmos implementados**:
+  - **BFS (`bfs`)**: Busca em Largura usando `collections.deque`, registrando ordem de visita, níveis em saltos, comparações e menor caminho em quantidade de saltos.
+  - **DFS (`dfs`)**: Busca em Profundidade recursiva, registrando ordem de descoberta, comparações e caminho encontrado.
+  - **Dijkstra (`dijkstra` e `shortest_itinerary`)**: Algoritmo de caminho mínimo ponderado usando fila de prioridade (`heapq`), retornando a sequência de países de menor latência acumulada, saltos detalhados e total de comparações (por exemplo, `Brasil → Portugal → França → Itália` em `185 ms`).
+- **Persistência e Serviço**:
+  - **`app/data/network.json`**: Topologia inicial da rede internacional (`BR`, `US`, `PT`, `CA`, `ES`, `FR`, `JP`, `IT`).
+  - **`app/repository/network_repository.py`**: Leitura e gravação atômica de `app/data/network.json`.
+  - **`app/models/network_service.py` (`NetworkModel`)**: Sincroniza países da Tabela Hash com os vértices do Grafo, persiste criação/edição/remoção de conexões e orquestra a consulta integrada das 3 estruturas (`consult_integrated_connectivity`).
+- **Interface Web e Visualização**:
+  - **`app/routes/network.py`, `app/templates/network.html` e `app/static/js/graph_view.js`**: Tela `/rede/` com visualização interativa do grafo em SVG (destacando rotas do Dijkstra, nós visitados em BFS/DFS e hubs estratégicos), consulta final integrada, explorador de algoritmos, formulário POST/Redirect/Get para conexões, instrumentação (`|V|`, `|E|`, grau médio, densidade, hubs e componentes conexos) e lista de adjacência.
+
+### Checklist de entrega
+- [x] Etapas 1 e 2 preservadas e integradas.
+- [x] Implementação do Grafo ponderado por lista de adjacência.
+- [x] BFS e DFS funcionando.
+- [x] Dijkstra e cálculo de menor caminho funcionando.
+- [x] Consulta integrada cliente × cobertura × rede.
+- [x] Visualização interativa do Grafo.
+- [x] Diferencial da equipe totalmente implementado e integrado ao Grafo.
+- [x] Testes automatizados e documentação atualizada.
+
+---
+
 ## Diferencial da Equipe: Recomendação de Pacote de Dados a partir do Roteiro de Viagem
 
 ### Problema Resolvido
-Viajantes internacionais frequentemente visitam múltiplos países em uma única viagem e precisam saber rapidamente se todos os destinos possuem cobertura eSIM e qual pacote de dados oferece a melhor relação de franquia e cobertura regional.
+Viajantes internacionais frequentemente visitam múltiplos países em uma única viagem e precisam saber rapidamente se todos os destinos possuem cobertura eSIM, qual pacote de dados oferece a melhor relação de franquia e cobertura regional e qual a latência estimada do percurso na rede internacional.
 
 ### Integração por Etapas
 1. **Etapa 1 (Tabela Hash)**: O viajante informa a sequência de países do seu roteiro (ex.: `PT, ES, FR, IT`). O sistema realiza buscas sucessivas em tempo médio $O(1)$ na `HashTable`, contabiliza o total de comparações, separa destinos cobertos/não cobertos e analisa o conjunto de regiões atendidas para recomendar automaticamente entre os pacotes `Europa Basic (101)`, `Europa Plus (102)`, `América Basic (201)`, `América Plus (202)` ou `Global (301)`.
 2. **Etapa 2 (Árvore B)**: Permite associar o pacote recomendado pelo roteiro ao cliente e seu `eSIM`. Na página de clientes, informe o ID e os destinos, analise o roteiro e confirme a associação. O servidor recalcula a recomendação ao receber o POST e impede a associação quando algum destino não tem cobertura.
-3. **Etapa 3 (Grafos)**: Integrará o roteiro de múltiplos destinos ao Grafo ponderado da rede internacional para calcular a latência acumulada entre os países da viagem via algoritmo de Dijkstra.
+3. **Etapa 3 (Grafos)**: O roteiro de múltiplos destinos é integrado ao Grafo ponderado da rede internacional (`/cobertura`, `/clientes/` e `/rede/`) para calcular o menor caminho acumulado entre os países da viagem via algoritmo de Dijkstra (`shortest_itinerary`), exibindo os saltos e a latência total estimada em milissegundos.
 
 ---
 
@@ -151,10 +183,11 @@ Acesse no navegador:
 - Página Inicial / Consulta de Cobertura / Roteiro: http://127.0.0.1:5000/
 - Painel Administrativo / Instrumentação da Tabela Hash: http://127.0.0.1:5000/admin/
 - Clientes / eSIMs / Árvore B / Consulta integrada: http://127.0.0.1:5000/clientes/
+- Rede & Rotas / Grafo (BFS, DFS, Dijkstra) / Consulta Final Integrada: http://127.0.0.1:5000/rede/
 
 ### 4. Executar os Testes Automatizados
 ```bash
 python -m pytest -v
 ```
 
-Os testes da Etapa 2 verificam o balanceamento da Árvore B com 1.000 registros, correspondência entre chaves e clientes após divisões, persistência e recarga, rejeição de IDs duplicados, alteração de chaves promovidas, integração com a Tabela Hash, associação de recomendação e rotas HTTP.
+Os testes cobrem as três etapas: Tabela Hash e persistência de países (`test_country.py`), Árvore B com 1.000 registros e associação de pacotes (`test_b_tree.py`, `test_clients.py`), e Grafo ponderado, BFS, DFS, Dijkstra, consulta integrada das 3 estruturas, roteiros com múltiplos destinos e rotas HTTP (`test_graph.py`).

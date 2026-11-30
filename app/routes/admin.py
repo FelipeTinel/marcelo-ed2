@@ -1,4 +1,4 @@
-from flask import Blueprint, render_template, request, redirect, url_for, flash
+from flask import Blueprint, current_app, render_template, request, redirect, url_for, flash
 from app.models.country import country_service
 
 admin_bp = Blueprint("admin", __name__, url_prefix="/admin")
@@ -34,6 +34,9 @@ def create_country():
 
     try:
         created = country_service.create(code, payload)
+        network = current_app.extensions.get("network")
+        if network is not None:
+            network.sync_with_countries()
         flash(f"País '{created['country']} ({created['code']})' cadastrado com sucesso na Tabela Hash!", "success")
     except (ValueError, KeyError) as err:
         flash(str(err), "error")
@@ -65,6 +68,9 @@ def update_country(code: str):
 def delete_country(code: str):
     try:
         removed = country_service.delete(code)
+        network = current_app.extensions.get("network")
+        if network is not None:
+            network.remove_country_vertex(removed["code"])
         flash(f"País '{removed['country']} ({removed['code']})' removido da Tabela Hash e do JSON.", "success")
     except KeyError as err:
         flash(str(err), "error")
