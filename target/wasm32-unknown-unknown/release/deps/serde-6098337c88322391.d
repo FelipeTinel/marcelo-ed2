@@ -1,0 +1,14 @@
+/home/felipetinel/marcelo-ed2/target/wasm32-unknown-unknown/release/deps/serde-6098337c88322391.d: /home/felipetinel/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.229/src/lib.rs /home/felipetinel/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.229/src/integer128.rs /home/felipetinel/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.229/src/private/mod.rs /home/felipetinel/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.229/src/private/de.rs /home/felipetinel/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.229/src/private/ser.rs /home/felipetinel/marcelo-ed2/target/wasm32-unknown-unknown/release/build/serde-e053212ffebd3a3a/out/private.rs
+
+/home/felipetinel/marcelo-ed2/target/wasm32-unknown-unknown/release/deps/libserde-6098337c88322391.rlib: /home/felipetinel/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.229/src/lib.rs /home/felipetinel/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.229/src/integer128.rs /home/felipetinel/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.229/src/private/mod.rs /home/felipetinel/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.229/src/private/de.rs /home/felipetinel/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.229/src/private/ser.rs /home/felipetinel/marcelo-ed2/target/wasm32-unknown-unknown/release/build/serde-e053212ffebd3a3a/out/private.rs
+
+/home/felipetinel/marcelo-ed2/target/wasm32-unknown-unknown/release/deps/libserde-6098337c88322391.rmeta: /home/felipetinel/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.229/src/lib.rs /home/felipetinel/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.229/src/integer128.rs /home/felipetinel/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.229/src/private/mod.rs /home/felipetinel/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.229/src/private/de.rs /home/felipetinel/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.229/src/private/ser.rs /home/felipetinel/marcelo-ed2/target/wasm32-unknown-unknown/release/build/serde-e053212ffebd3a3a/out/private.rs
+
+/home/felipetinel/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.229/src/lib.rs:
+/home/felipetinel/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.229/src/integer128.rs:
+/home/felipetinel/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.229/src/private/mod.rs:
+/home/felipetinel/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.229/src/private/de.rs:
+/home/felipetinel/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.229/src/private/ser.rs:
+/home/felipetinel/marcelo-ed2/target/wasm32-unknown-unknown/release/build/serde-e053212ffebd3a3a/out/private.rs:
+
+# env-dep:OUT_DIR=/home/felipetinel/marcelo-ed2/target/wasm32-unknown-unknown/release/build/serde-e053212ffebd3a3a/out

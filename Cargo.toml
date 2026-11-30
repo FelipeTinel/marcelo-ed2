@@ -1,0 +1,32 @@
+[package]
+name = "globalsim-wasm"
+version = "0.1.0"
+edition = "2021"
+description = "GlobalSIM - Serviço Internacional de Internet por eSIM (Estruturas de Dados II) em Rust + WebAssembly"
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+wasm-bindgen = "0.2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+web-sys = { version = "0.3", features = [
+    "Window",
+    "Storage",
+    "Document",
+    "Element",
+    "HtmlElement",
+    "HtmlInputElement",
+    "HtmlSelectElement",
+    "HtmlFormElement",
+    "Location",
+    "History",
+    "Event",
+    "SubmitEvent",
+    "KeyboardEvent",
+    "MouseEvent",
+    "NodeList",
+    "console",
+] }
+js-sys = "0.3"
