@@ -1106,6 +1106,12 @@ body {
 }
 
 /* Tela da Rede Internacional (Etapa 3 - Grafos) */
+.network-page {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
 .network-page .card {
     min-width: 0;
 }
@@ -1188,14 +1194,41 @@ body {
     border: 1px solid var(--border);
     border-radius: 10px;
     background: radial-gradient(circle at top, #f8fafc 0%, #eff6ff 100%);
-    overflow: hidden;
+    overflow: auto;
+    max-block-size: 520px;
 }
 
 .graph-svg {
-    width: 100%;
+    width: 92%;
     height: auto;
     display: block;
-    min-height: 280px;
+    margin: 0 auto;
+    min-height: 260px;
+}
+
+.graph-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+}
+
+.graph-zoom-controls {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.graph-zoom-controls .btn-outline {
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    color: var(--text-main);
+    cursor: pointer;
+}
+
+.graph-zoom-controls .btn-outline:hover {
+    background: #e0f2fe;
+    border-color: var(--primary);
 }
 
 .graph-edge {

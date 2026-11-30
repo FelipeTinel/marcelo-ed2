@@ -5,19 +5,19 @@
     if (!stage || !data || !Array.isArray(data.nodes)) return;
 
     const SVG_NS = "http://www.w3.org/2000/svg";
-    const WIDTH = 820;
-    const HEIGHT = 430;
+    const WIDTH = 860;
+    const HEIGHT = 520;
 
     // Posições inspiradas no diagrama da Etapa 3 para os 8 países base.
     const PRESET_COORDS = {
-        BR: { x: 255, y: 78 },
-        US: { x: 565, y: 78 },
-        PT: { x: 255, y: 200 },
-        CA: { x: 565, y: 200 },
-        ES: { x: 135, y: 332 },
-        FR: { x: 350, y: 318 },
-        JP: { x: 565, y: 332 },
-        IT: { x: 350, y: 400 }
+        BR: { x: 270, y: 65 },
+        US: { x: 590, y: 65 },
+        PT: { x: 270, y: 205 },
+        CA: { x: 590, y: 205 },
+        ES: { x: 145, y: 340 },
+        FR: { x: 375, y: 340 },
+        JP: { x: 590, y: 340 },
+        IT: { x: 375, y: 465 }
     };
 
     const nodes = data.nodes;
@@ -183,4 +183,33 @@
     svg.appendChild(labelLayer);
     svg.appendChild(nodeLayer);
     stage.replaceChildren(svg);
+
+    const zoomOutBtn = document.getElementById("graph-zoom-out");
+    const zoomResetBtn = document.getElementById("graph-zoom-reset");
+    const zoomInBtn = document.getElementById("graph-zoom-in");
+    let zoomLevel = 92;
+
+    function applyZoom() {
+        svg.style.width = `${zoomLevel}%`;
+        if (zoomResetBtn) {
+            zoomResetBtn.textContent = `${zoomLevel}%`;
+        }
+    }
+
+    zoomOutBtn?.addEventListener("click", () => {
+        zoomLevel = Math.max(60, zoomLevel - 15);
+        applyZoom();
+    });
+
+    zoomInBtn?.addEventListener("click", () => {
+        zoomLevel = Math.min(160, zoomLevel + 15);
+        applyZoom();
+    });
+
+    zoomResetBtn?.addEventListener("click", () => {
+        zoomLevel = 92;
+        applyZoom();
+    });
+
+    applyZoom();
 })();

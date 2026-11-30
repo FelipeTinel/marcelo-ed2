@@ -224,14 +224,21 @@
     <section class="card">
         <div class="card-title-row">
             <h2>Visualização da Rede Internacional</h2>
-            <div class="graph-legend" aria-label="Legenda do grafo">
-                <span class="legend-item"><i class="legend-dot dot-default"></i>País</span>
-                <span class="legend-item"><i class="legend-dot dot-hub"></i>Hub principal</span>
-                <span class="legend-item"><i class="legend-dot dot-visited"></i>Visitado</span>
-                <span class="legend-item"><i class="legend-dot dot-path"></i>Melhor rota / Caminho</span>
+            <div class="graph-toolbar">
+                <div class="graph-legend" aria-label="Legenda do grafo">
+                    <span class="legend-item"><i class="legend-dot dot-default"></i>País</span>
+                    <span class="legend-item"><i class="legend-dot dot-hub"></i>Hub principal</span>
+                    <span class="legend-item"><i class="legend-dot dot-visited"></i>Visitado</span>
+                    <span class="legend-item"><i class="legend-dot dot-path"></i>Melhor rota / Caminho</span>
+                </div>
+                <div class="graph-zoom-controls" role="group" aria-label="Controles de zoom do grafo">
+                    <button type="button" class="btn-sm btn-outline" id="graph-zoom-out" aria-label="Diminuir zoom do grafo">-</button>
+                    <button type="button" class="btn-sm btn-outline" id="graph-zoom-reset" aria-label="Restaurar zoom padrão">100%</button>
+                    <button type="button" class="btn-sm btn-outline" id="graph-zoom-in" aria-label="Aumentar zoom do grafo">+</button>
+                </div>
             </div>
         </div>
-        <div id="graph-canvas" class="graph-stage"></div>
+        <div id="graph-canvas" class="graph-stage" tabindex="0" role="region" aria-label="Área de visualização do grafo"></div>
         <p id="graph-node-status" class="graph-node-status" role="status" aria-live="polite">
             Clique ou pressione Enter sobre qualquer país do grafo para ver seu grau e conexões diretas.
         </p>
