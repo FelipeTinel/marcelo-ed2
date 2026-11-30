@@ -1089,3 +1089,278 @@ body {
     object-fit: contain;
     display: block;
 }
+
+/* Indicador de página ativa e acessibilidade de foco */
+.nav-link[aria-current="page"] {
+    color: #ffffff;
+    box-shadow: inset 0 -2px 0 #38bdf8;
+    font-weight: 700;
+}
+
+.nav-link:focus-visible,
+.btn:focus-visible,
+.input-field:focus-visible,
+.graph-node-group:focus-visible {
+    outline: 3px solid #38bdf8;
+    outline-offset: 2px;
+}
+
+/* Tela da Rede Internacional (Etapa 3 - Grafos) */
+.network-page .card {
+    min-width: 0;
+}
+
+.algo-fieldset {
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 10px 12px;
+    margin: 0;
+}
+
+.algo-fieldset legend {
+    font-size: 0.85rem;
+    font-weight: 600;
+    padding: 0 6px;
+    color: var(--text-main);
+}
+
+.radio-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.radio-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 999px;
+    background: #f8fafc;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.radio-pill:has(input:checked) {
+    background: #e0f2fe;
+    border-color: var(--primary);
+    color: var(--primary-hover);
+}
+
+.radio-pill input {
+    accent-color: var(--primary);
+    margin: 0;
+}
+
+.route-summary {
+    margin-top: 12px;
+    padding: 12px;
+    border-radius: 8px;
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+}
+
+.route-summary p {
+    margin: 0 0 6px 0;
+}
+
+.route-segments {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 8px;
+}
+
+.route-pill {
+    display: inline-block;
+    background: #e0f2fe;
+    color: var(--primary-hover);
+    font-size: 0.78rem;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 999px;
+}
+
+.graph-stage {
+    width: 100%;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: radial-gradient(circle at top, #f8fafc 0%, #eff6ff 100%);
+    overflow: hidden;
+}
+
+.graph-svg {
+    width: 100%;
+    height: auto;
+    display: block;
+    min-height: 280px;
+}
+
+.graph-edge {
+    stroke: #94a3b8;
+    stroke-width: 2.5;
+}
+
+.graph-edge.is-highlighted {
+    stroke: #0284c7;
+    stroke-width: 4.5;
+}
+
+.graph-weight-bg {
+    fill: #ffffff;
+    stroke: #cbd5e1;
+    stroke-width: 1.2;
+}
+
+.graph-weight-bg.is-highlighted {
+    fill: #0284c7;
+    stroke: #0369a1;
+}
+
+.graph-weight-text {
+    font-size: 11px;
+    font-weight: 700;
+    fill: #334155;
+}
+
+.graph-weight-text.is-highlighted {
+    fill: #ffffff;
+}
+
+.graph-node-group {
+    cursor: pointer;
+}
+
+.graph-node {
+    fill: #ffffff;
+    stroke: #0284c7;
+    stroke-width: 3;
+}
+
+.graph-node.is-hub {
+    fill: #fef3c7;
+    stroke: #d97706;
+}
+
+.graph-node.is-visited {
+    fill: #0369a1;
+    stroke: #0f172a;
+}
+
+.graph-node.is-path {
+    fill: #059669;
+    stroke: #064e3b;
+    stroke-width: 3.5;
+}
+
+.graph-node-code {
+    font-size: 13px;
+    font-weight: 800;
+    fill: #0f172a;
+}
+
+.graph-node-code.is-active {
+    fill: #ffffff;
+}
+
+.graph-node-label {
+    font-size: 12px;
+    font-weight: 600;
+    fill: #334155;
+}
+
+.graph-step-badge {
+    fill: #0f172a;
+}
+
+.graph-step-text {
+    font-size: 10px;
+    font-weight: 700;
+    fill: #ffffff;
+}
+
+.graph-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    font-size: 0.82rem;
+    color: var(--text-muted);
+}
+
+.legend-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.legend-dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    display: inline-block;
+    border: 2px solid #0284c7;
+    background: #ffffff;
+}
+
+.legend-dot.dot-hub {
+    border-color: #d97706;
+    background: #fef3c7;
+}
+
+.legend-dot.dot-visited {
+    border-color: #0f172a;
+    background: #0369a1;
+}
+
+.legend-dot.dot-path {
+    border-color: #064e3b;
+    background: #059669;
+}
+
+.graph-node-status {
+    margin: 10px 0 0 0;
+    font-size: 0.88rem;
+    color: var(--text-muted);
+}
+
+.adjacency-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 12px;
+    margin-top: 12px;
+}
+
+.adjacency-card {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px;
+    background: #f8fafc;
+}
+
+.adjacency-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+}
+
+.adjacency-neighbors {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.network-page .table-responsive {
+    overflow: auto;
+    max-block-size: 380px;
+}
+
+.network-page .table-responsive thead th {
+    position: sticky;
+    inset-block-start: 0;
+    background: #f8fafc;
+    z-index: 1;
+}

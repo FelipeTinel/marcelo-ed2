@@ -123,6 +123,18 @@
                     {% else %}
                         <p class="text-danger">Nenhum país do roteiro possui cobertura ativa para recomendar pacote.</p>
                     {% endif %}
+
+                    {% if itinerary_route and itinerary_route.valid %}
+                        <div class="route-summary">
+                            {% if itinerary_route.complete %}
+                                <p><strong>Rota no Grafo (Dijkstra):</strong> {{ itinerary_route.route_label }}</p>
+                                <p><strong>Latência acumulada da viagem:</strong> <span class="metric-tag">{{ itinerary_route.total_latency }} ms</span> · <strong>Saltos:</strong> {{ itinerary_route.total_hops }} · <strong>Comparações:</strong> {{ itinerary_route.total_comparisons }}</p>
+                            {% else %}
+                                <p class="text-danger">Alguns trechos do roteiro ainda não possuem conexão direta no Grafo.</p>
+                            {% endif %}
+                            <p style="margin-bottom:0;"><a class="link-action" href="{{ url_for('network.dashboard') }}">Explorar rota detalhada no Grafo</a></p>
+                        </div>
+                    {% endif %}
                 </div>
             {% endif %}
         {% endif %}
